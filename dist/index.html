@@ -1,0 +1,21 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Signal Drift | Tomorrow Gazette</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d102d;color:#fff3db;font:16px system-ui;text-align:center}canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}
+header,nav,.stats,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:16px 4vw}strong{font:bold 22px Georgia;letter-spacing:-1px}strong i{color:#ffab7c}button{cursor:pointer;font:600 14px system-ui;color:inherit;background:#161736e8;border:1px solid #736296;border-radius:10px;padding:11px 15px;touch-action:manipulation}button:hover{border-color:#ffe8af;background:#342656}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid gold}nav button{padding:9px 12px}
+main{margin:auto;width:min(94vw,72vh,660px);padding-bottom:20px}
+h1{font:italic 1000 clamp(32px,min(10.4vw,8vh),77px)/1 Arial,sans-serif;margin:0 auto 12px;letter-spacing:-.065em;transform:scaleX(1.09);width:91%;color:#ffdc96;background:linear-gradient(#fffddb 25%,#ffd492 55%,#ff855a 56%,#ff5f78);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px #ae3656) drop-shadow(0 4px #140f36)}
+section,dialog{background:linear-gradient(140deg,#191b42fa,#0c102bee);box-shadow:0 6px 0 #090b22,0 16px 34px #06072088,inset 0 0 0 3px #292851;border:1px solid #8470ad;border-radius:18px;padding:0 3% 3%;color:inherit}
+.stats{height:clamp(48px,7vh,68px);font: bold 14px monospace;letter-spacing:1px;text-transform:uppercase}.stats button{background:none;border:none;color:#ffbb8e;padding:10px 0;letter-spacing:1px;text-transform:uppercase}
+#board{position:relative;aspect-ratio:7/5;background:linear-gradient(#63599740 1px,transparent 1px) 0 0/100% 20%,linear-gradient(90deg,#63599740 1px,transparent 1px) 0 0/14.285714% 100%,#0d1230;border-radius:7px;box-shadow:0 0 0 1px #453f72;overflow:hidden}
+svg{display:block;width:100%}#board button{position:absolute;width:14.285714%;height:20%;padding:0;border:none;background:none}#board button:hover{background:#ffffff12}#board button:focus-visible{outline-offset:-4px}
+#tip{margin:14px auto;font-size:16px;color:#eee5ff}.bar button{flex:1;padding:10px 0}.bar button:last-child,.gold{background:#ffbb78;color:#231632;border-color:#ffe9b8;box-shadow:0 3px #af524c}
+dialog{width:min(92vw,430px);padding:26px;line-height:1.55}dialog::backdrop{background:#050822b8;backdrop-filter:blur(5px)}h2{margin:6px 0;font: bold 30px Georgia}small{color:#ffba87;letter-spacing:2px;font:bold 14px monospace}#levels{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0}dialog button{margin:4px;padding:10px}#levels button{margin:0}.stream{animation:flow 1.3s linear infinite}@keyframes flow{to{stroke-dashoffset:-100}}.hint{animation:pulse .7s infinite alternate}@keyframes pulse{to{opacity:.3}}@media(max-width:530px){header{padding:14px 3vw;margin-bottom:5vh}strong{font-size:18px}nav button{padding:9px}h1{margin-bottom:18px}.stats,.stats button{letter-spacing:0}#tip{min-height:42px;margin:10px auto}section{padding-bottom:16px}}
+@media(max-height:650px) and (min-width:531px){header{position:absolute;width:100%}main{padding-top:12px;width:min(84vh,580px)}h1{font-size:5vh}#tip{margin:8px}.stats{height:40px}}
+@media(max-width:370px){header{flex-wrap:wrap;justify-content:center;margin-bottom:0}nav button{padding:6px}}@media(max-height:650px) and (min-width:531px) and (max-width:800px){header{position:static}} </style>
+<canvas></canvas><header><strong>Tomorrow <i>Gazette</i></strong><nav><button id=sound>Sound off</button><button id=help>How to play</button></nav></header>
+<main><h1>SIGNAL DRIFT</h1><section>
+<div class=stats><button id=select></button><span id=stars style="color:#ffda72"></span><span id=moves></span></div>
+<div id=board></div><div id=tip aria-live=polite></div>
+<div class=bar><button id=undo>↶ Undo</button><button id=reset>⟳ Reset</button><button id=hint>✧ Hint</button></div></section></main>
+<dialog></dialog>
+<script src=sky.js></script><script src=engine.js></script><script src=play.js></script></html>
