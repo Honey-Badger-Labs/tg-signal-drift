@@ -1,5 +1,7 @@
 # Signal Drift
 
+[Vision, roadmap and contributor guide](ROADMAP.md)
+
 A Tomorrow Gazette game. A browser puzzle about routing a signal through a grid of reflectors.
 
 ## Run locally
